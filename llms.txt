@@ -1,0 +1,8 @@
+# toolskim
+
+> Hybrid BM25 + multilingual vector + RRF (k=60) Tool RAG, per-caller allow-list filter, rug-pull schema-pin verifier, and 100-line context slicer.
+
+- [README.md](https://github.com/Sysruna/toolskim/blob/main/README.md)
+- [manifest/sysruna-service.json](https://github.com/Sysruna/toolskim/blob/main/manifest/sysruna-service.json)
+- [schemas/contracts/contracts.lock.json](https://github.com/Sysruna/toolskim/blob/main/schemas/contracts/contracts.lock.json)
+- Homepage: https://www.sysruna.com
