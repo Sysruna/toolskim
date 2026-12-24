@@ -40,3 +40,7 @@ python3 -m toolskim.cli serve --host 127.0.0.1 --port 8795
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+---
+
+Homepage: https://www.sysruna.com · Latest Release: [v0.2.2](https://github.com/Sysruna/toolskim/releases/tag/v0.2.2)
