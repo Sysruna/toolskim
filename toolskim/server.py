@@ -12,7 +12,7 @@ from . import __version__
 from .errors import ToolskimError
 from .hybrid_rag import ToolskimIndex
 from .mcp_server import ToolskimMCPServer
-from .slicer import slice_context
+from .slicer import offload_large_output, safe_grep_documents, slice_context
 
 
 def build_manifest() -> Dict[str, Any]:
@@ -176,6 +176,28 @@ class ToolskimHandler(BaseHTTPRequestHandler):
                 if not full:
                     raise ToolskimError("Tool URN not found", 404, "tool_not_found", "Not Found", retryable=False)
                 self._send(200, full)
+                return
+            if method == "POST" and path == "/v1/context/grep":
+                body = self._read_json()
+                docs = body.get("documents")
+                if not isinstance(docs, dict):
+                    docs = {"input": str(body.get("text") or "")}
+                self._send(200, safe_grep_documents(
+                    docs,
+                    str(body.get("pattern") or ""),
+                    ignore_case=bool(body.get("ignoreCase", True)),
+                    offset=int(body.get("offset") or 0),
+                    limit=int(body.get("limit") or 50),
+                    consecutive_no_match=int(body.get("consecutiveNoMatch") or 0),
+                ))
+                return
+            if method == "POST" and path == "/v1/context/offload":
+                body = self._read_json()
+                self._send(200, offload_large_output(
+                    str(body.get("content") or ""),
+                    max_lines=int(body.get("maxLines") or 500),
+                    max_chars=int(body.get("maxChars") or 4000),
+                ))
                 return
             if method == "POST" and path == "/v1/context/slice":
                 body = self._read_json()

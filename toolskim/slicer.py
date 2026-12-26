@@ -117,3 +117,126 @@ def slice_context(
         "rawDigest": raw_digest,
         "slice": "\n".join(window),
     }
+
+
+OFFLOAD_MAX_LINES = 500
+
+
+def offload_large_output(
+    content: str,
+    *,
+    max_lines: int = OFFLOAD_MAX_LINES,
+    max_chars: int = 4000,
+) -> Dict[str, Any]:
+    """Return offload pointer metadata + 3-line head summary when output exceeds limits."""
+    raw = str(content or "")
+    lines = raw.splitlines()
+    digest = "sha256:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    if len(lines) <= max_lines and len(raw) <= max_chars:
+        return {"offloaded": False, "totalLines": len(lines), "totalChars": len(raw), "rawDigest": digest, "preview": raw}
+    head = "\n".join(ln[:200] for ln in lines[:3])
+    snippet = raw[:min(1800, max_chars)]
+    return {
+        "offloaded": True,
+        "totalLines": len(lines),
+        "totalChars": len(raw),
+        "rawDigest": digest,
+        "headSummary": head,
+        "preview": f"{snippet}\n\n[offloaded: {len(lines)} lines / {len(raw)} chars · {digest[:19]}]\n{head}",
+    }
+
+
+def classify_grep_result(
+    *,
+    exit_code: int,
+    matches: List[Dict[str, Any]],
+    total_matches: int,
+    offset: int = 0,
+    limit: int = 50,
+    error: str | None = None,
+    consecutive_no_match: int = 0,
+) -> Dict[str, Any]:
+    """Explicit 4-state search result contract (never conflate exit 2 syntax/IO error with no match)."""
+    eff_off = max(0, int(offset or 0))
+    eff_lim = max(1, min(200, int(limit or 50)))
+    if exit_code == 2 or error:
+        return {
+            "status": "SYNTAX_OR_IO_ERROR",
+            "exitCode": 2,
+            "totalMatches": 0,
+            "offset": eff_off,
+            "limit": eff_lim,
+            "hasMore": False,
+            "matches": [],
+            "suggestSemanticFallback": False,
+            "error": error or "Search syntax or I/O error",
+        }
+    if total_matches == 0 or exit_code == 1:
+        return {
+            "status": "NO_MATCH",
+            "exitCode": 1,
+            "totalMatches": 0,
+            "offset": eff_off,
+            "limit": eff_lim,
+            "hasMore": False,
+            "matches": [],
+            "suggestSemanticFallback": int(consecutive_no_match or 0) + 1 >= 2,
+        }
+    if eff_off >= total_matches:
+        return {
+            "status": "PAGINATION_END",
+            "exitCode": 0,
+            "totalMatches": total_matches,
+            "offset": eff_off,
+            "limit": eff_lim,
+            "hasMore": False,
+            "matches": [],
+            "suggestSemanticFallback": False,
+        }
+    return {
+        "status": "MATCH_FOUND",
+        "exitCode": 0,
+        "totalMatches": total_matches,
+        "offset": eff_off,
+        "limit": eff_lim,
+        "hasMore": eff_off + len(matches) < total_matches,
+        "matches": matches,
+        "suggestSemanticFallback": False,
+    }
+
+
+def safe_grep_documents(
+    documents: Dict[str, str],
+    pattern: str,
+    *,
+    ignore_case: bool = True,
+    offset: int = 0,
+    limit: int = 50,
+    consecutive_no_match: int = 0,
+) -> Dict[str, Any]:
+    """Deterministic regex grep over in-memory document map returning 4-state contract."""
+    if not pattern:
+        return classify_grep_result(exit_code=2, matches=[], total_matches=0, offset=offset, limit=limit, error="Empty pattern")
+    try:
+        rx = re.compile(pattern, re.IGNORECASE if ignore_case else 0)
+    except re.error as exc:
+        return classify_grep_result(exit_code=2, matches=[], total_matches=0, offset=offset, limit=limit, error=f"Invalid regex: {exc}")
+    all_matches: List[Dict[str, Any]] = []
+    for doc_path, body in sorted(documents.items()):
+        for idx, line in enumerate(str(body or "").splitlines(), start=1):
+            if rx.search(line):
+                all_matches.append({"path": doc_path, "line": idx, "text": line[:240]})
+                if len(all_matches) >= 2000:
+                    break
+        if len(all_matches) >= 2000:
+            break
+    eff_off = max(0, int(offset or 0))
+    eff_lim = max(1, min(200, int(limit or 50)))
+    return classify_grep_result(
+        exit_code=0 if all_matches else 1,
+        matches=all_matches[eff_off : eff_off + eff_lim],
+        total_matches=len(all_matches),
+        offset=eff_off,
+        limit=eff_lim,
+        consecutive_no_match=consecutive_no_match,
+    )
