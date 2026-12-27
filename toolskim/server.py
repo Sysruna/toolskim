@@ -10,6 +10,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 
 from . import __version__
 from .errors import ToolskimError
+from .projection import project_tools
 from .hybrid_rag import ToolskimIndex
 from .mcp_server import ToolskimMCPServer
 from .slicer import offload_large_output, safe_grep_documents, slice_context
@@ -207,6 +208,13 @@ class ToolskimHandler(BaseHTTPRequestHandler):
                     max_lines=int(body.get("maxLines") or 100),
                     mode=str(body.get("mode") or "auto"),
                 ))
+                return
+            if method == "POST" and path == "/v1/tools/project":
+                body = self._read_json()
+                tools_in = body.get("tools")
+                if not isinstance(tools_in, list):
+                    raise ToolskimError("Field 'tools' must be a list", 400, "invalid_tools", "Bad Request", retryable=False)
+                self._send(200, project_tools(tools_in, max_desc=int(body.get("maxDesc") or 96)))
                 return
             raise ToolskimError("Not found", 404, "not_found", "Not Found", retryable=False)
         except ToolskimError as exc:
