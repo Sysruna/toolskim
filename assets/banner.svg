@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="toolskim - Hybrid BM25+Vector RRF Tool RAG &amp; Schema-Pin Guard">
+  <defs>
+    <linearGradient id="bg-toolskim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="55%" stop-color="#0A1120"/>
+      <stop offset="100%" stop-color="#070D19"/>
+    </linearGradient>
+    <linearGradient id="acc-toolskim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <radialGradient id="glowL-toolskim" cx="18%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR-toolskim" cx="90%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-toolskim" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-opacity="0.42" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" rx="18" fill="url(#bg-toolskim)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#grid-toolskim)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#glowL-toolskim)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#glowR-toolskim)"/>
+  <rect x="1.5" y="1.5" width="1277" height="337" rx="17" fill="none" stroke="url(#acc-toolskim)" stroke-opacity="0.35" stroke-width="2"/>
+
+  <g transform="translate(64, 58)">
+    <rect width="224" height="224" rx="28" fill="#0B1324" stroke="url(#acc-toolskim)" stroke-opacity="0.58" stroke-width="2"/>
+    <circle cx="112" cy="112" r="82" fill="#10B981" fill-opacity="0.06"/>
+    <g transform="translate(52, 52)">
+      <circle cx="52" cy="52" r="30" fill="none" stroke="#10B981" stroke-width="5"/><path d="M74 74 L102 102" stroke="#14B8A6" stroke-width="6" stroke-linecap="round"/><path d="M40 52 H64 M52 40 V64" stroke="#34D399" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <g transform="translate(340, 62)">
+    <rect width="374" height="28" rx="6" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.42"/>
+    <text x="14" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#10B981">SYSRUNA STACK · GOVERNANCE &amp; DISCOVERY</text>
+  </g>
+
+  <text x="340" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">toolskim</text>
+  <text x="340" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#94A3B8">Hybrid BM25+Vector RRF Tool RAG &amp; Schema-Pin Guard</text>
+
+  <g>
+    <g transform="translate(340, 246)">
+      <rect width="143" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#10B981" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="71.5" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">BM25 + RRF k=60</text>
+    </g>
+    <g transform="translate(493, 246)">
+      <rect width="104" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#10B981" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="52.0" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Schema Pin</text>
+    </g>
+    <g transform="translate(607, 246)">
+      <rect width="143" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#10B981" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="71.5" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">100-Line Slicer</text>
+    </g>
+    <g transform="translate(760, 246)">
+      <rect width="135" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#10B981" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="67.5" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">MCP 2026-07-28</text>
+    </g>
+  </g>
+
+  <g opacity="0.28" stroke="url(#acc-toolskim)" stroke-width="1.5" fill="none">
+    <path d="M 1150 0 L 1150 54 L 1204 108 L 1280 108"/>
+    <path d="M 1196 340 L 1196 282 L 1240 238 L 1280 238"/>
+    <circle cx="1204" cy="108" r="4" fill="#10B981"/>
+    <circle cx="1240" cy="238" r="4" fill="#14B8A6"/>
+  </g>
+</svg>
