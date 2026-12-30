@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sysruna/toolskim",
+  "title": "Sysruna toolskim",
+  "description": "Hybrid BM25 + multilingual vector + RRF (k=60) Tool RAG, per-caller allow-list filter, rug-pull...",
+  "version": "0.2.2",
+  "websiteUrl": "https://www.sysruna.com/oss/toolskim",
+  "repository": {
+    "url": "https://github.com/Sysruna/toolskim",
+    "source": "github",
+    "id": "1507279612"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:8795/mcp"
+    }
+  ]
+}
